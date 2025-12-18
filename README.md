@@ -29,7 +29,7 @@ PORT=3000
 DB_HOST=localhost
 DB_USER=root
 DB_PASSWORD=your_db_password
-DB_NAME=db_digibite
+DB_NAME=your_db_name
 JWT_SECRET=your_jwt_secret
 ```
 
@@ -46,9 +46,3 @@ npm run dev
 ```
 
 API akan tersedia di `http://localhost:PORT` (default `3000`). Endpoint auth berada di `/api/auth`.
-
-Catatan singkat:
-
-- Pastikan variabel `JWT_SECRET` diisi agar fitur otentikasi bekerja.
-- File koneksi database ada di `src/config/database.js` dan aplikasi membaca variabel dari `.env`.
-- Jika menemukan error koneksi, periksa kredensial database dan bahwa MySQL menerima koneksi dari host Anda.
