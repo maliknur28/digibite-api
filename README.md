@@ -29,7 +29,7 @@ PORT=3000
 DB_HOST=localhost
 DB_USER=root
 DB_PASSWORD=your_db_password
-DB_NAME=your_db_name
+DB_NAME=db_digibite
 JWT_SECRET=your_jwt_secret
 ```
 

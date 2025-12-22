@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 18, 2025 at 08:26 AM
+-- Generation Time: Dec 22, 2025 at 10:27 AM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -20,27 +20,6 @@ SET time_zone = "+00:00";
 --
 -- Database: `db_digibite`
 --
-
--- --------------------------------------------------------
-
---
--- Table structure for table `admin`
---
-
-CREATE TABLE `admin` (
-  `id_admin` int(11) NOT NULL,
-  `nama_admin` varchar(255) NOT NULL,
-  `email_admin` varchar(255) NOT NULL,
-  `password_admin` varchar(255) NOT NULL,
-  `no_hp` varchar(12) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `admin`
---
-
-INSERT INTO `admin` (`id_admin`, `nama_admin`, `email_admin`, `password_admin`, `no_hp`) VALUES
-(1, 'admin 1', 'admin1@email.com', '$2a$12$9zcOGCPhSAZ3CGEAlFn1Yurt3ePM0s0beAR3U0.BS9EHztuD1MkUK', '');
 
 -- --------------------------------------------------------
 
@@ -86,41 +65,6 @@ CREATE TABLE `memilih_keranjang` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `pembeli`
---
-
-CREATE TABLE `pembeli` (
-  `id_pembeli` int(11) NOT NULL,
-  `nama_pembeli` varchar(100) NOT NULL,
-  `email_pembeli` varchar(100) NOT NULL,
-  `password_pembeli` varchar(255) NOT NULL,
-  `no_hp` varchar(12) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `pembeli`
---
-
-INSERT INTO `pembeli` (`id_pembeli`, `nama_pembeli`, `email_pembeli`, `password_pembeli`, `no_hp`) VALUES
-(1, 'pembeli 1', 'pembeli1@email.com', '$2b$10$HhWHETvOaJAqqcfFqT/Df.bgZM.UsgjPMz334X2.6cGsAmIjQG6Z2', NULL);
-
--- --------------------------------------------------------
-
---
--- Table structure for table `penjual`
---
-
-CREATE TABLE `penjual` (
-  `id_penjual` int(11) NOT NULL,
-  `nama_penjual` varchar(100) NOT NULL,
-  `email_penjual` varchar(100) NOT NULL,
-  `password_penjual` varchar(255) NOT NULL,
-  `no_hp` varchar(12) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- --------------------------------------------------------
-
---
 -- Table structure for table `produk`
 --
 
@@ -149,16 +93,36 @@ CREATE TABLE `toko` (
   `gambar_toko` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `users`
+--
+
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL,
+  `foto` varchar(255) DEFAULT NULL,
+  `nama` varchar(255) DEFAULT NULL,
+  `email` varchar(255) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `role` enum('Admin','Seller','User') NOT NULL,
+  `joined` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `status` enum('Active','Inactive') NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id`, `foto`, `nama`, `email`, `password`, `role`, `joined`, `status`) VALUES
+(1, NULL, 'Admin 1', 'admin1@email.com', '$2y$10$HI5YylUu9/PJO0y9YAgrDe6JicP/uIIaKHggIb/l3c08TV/J2o0Fi', 'Admin', '2025-12-22 02:25:56', 'Active'),
+(2, NULL, NULL, 'user1@email.com', '$2b$10$cCUnZc1jIosaJvG0LxXdu.1cvonMOWpFEa2VivQR2LIxr/rX1oD1O', 'User', '2025-12-22 00:26:09', 'Active'),
+(3, NULL, NULL, 'user3@email.com', '$2b$10$zD1E/l8pc55Q2huT1Ajfeeap1HdwBtI8oHK3uNEp7jjxetfhwRHEW', 'User', '2025-12-22 00:33:18', 'Active'),
+(5, '@E:/digibite-api/nusalearn.png', 'p', 'p@email.com', 'passwordp', 'Seller', '2025-12-22 09:09:28', 'Active');
+
 --
 -- Indexes for dumped tables
 --
-
---
--- Indexes for table `admin`
---
-ALTER TABLE `admin`
-  ADD PRIMARY KEY (`id_admin`),
-  ADD UNIQUE KEY `email` (`email_admin`);
 
 --
 -- Indexes for table `kategori`
@@ -183,19 +147,6 @@ ALTER TABLE `memilih_keranjang`
   ADD KEY `id_produk` (`id_produk`);
 
 --
--- Indexes for table `pembeli`
---
-ALTER TABLE `pembeli`
-  ADD PRIMARY KEY (`id_pembeli`),
-  ADD UNIQUE KEY `email` (`email_pembeli`);
-
---
--- Indexes for table `penjual`
---
-ALTER TABLE `penjual`
-  ADD PRIMARY KEY (`id_penjual`);
-
---
 -- Indexes for table `produk`
 --
 ALTER TABLE `produk`
@@ -212,14 +163,14 @@ ALTER TABLE `toko`
   ADD KEY `id_penjual` (`id_penjual`);
 
 --
--- AUTO_INCREMENT for dumped tables
+-- Indexes for table `users`
 --
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`);
 
 --
--- AUTO_INCREMENT for table `admin`
+-- AUTO_INCREMENT for dumped tables
 --
-ALTER TABLE `admin`
-  MODIFY `id_admin` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `kategori`
@@ -240,18 +191,6 @@ ALTER TABLE `memilih_keranjang`
   MODIFY `id_keranjang` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `pembeli`
---
-ALTER TABLE `pembeli`
-  MODIFY `id_pembeli` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
-
---
--- AUTO_INCREMENT for table `penjual`
---
-ALTER TABLE `penjual`
-  MODIFY `id_penjual` int(11) NOT NULL AUTO_INCREMENT;
-
---
 -- AUTO_INCREMENT for table `produk`
 --
 ALTER TABLE `produk`
@@ -262,6 +201,12 @@ ALTER TABLE `produk`
 --
 ALTER TABLE `toko`
   MODIFY `id_toko` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Constraints for dumped tables
